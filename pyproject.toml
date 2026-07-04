@@ -1,0 +1,18 @@
+[project]
+name = "paseo-devin-bridge"
+version = "2.0.0"
+description = "ACP supervisor bridge that lets Paseo drive the Devin CLI"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [{ name = "thatdaveguy1" }]
+keywords = ["paseo", "devin", "acp", "agent-communication-protocol"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Developers",
+]
+
+[project.urls]
+Homepage = "https://github.com/thatdaveguy1/paseo-devin-bridge"
+Issues = "https://github.com/thatdaveguy1/paseo-devin-bridge/issues"

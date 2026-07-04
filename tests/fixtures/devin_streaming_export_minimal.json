@@ -1,0 +1,98 @@
+{
+  "session_id": "stream-session",
+  "steps": [
+    {
+      "source": "system",
+      "message": "<subagent_completion_notification>do not show this</subagent_completion_notification>"
+    },
+    {
+      "source": "user",
+      "message": "STREAM"
+    },
+    {
+      "step_id": 3,
+      "source": "agent",
+      "message": "",
+      "reasoning_content": "Thinking through a tiny streaming fixture.",
+      "metadata": {
+        "extensions": {
+          "chisel/tool_call_content": {
+            "call_stream_shell": {
+              "toolCallId": "call_stream_shell",
+              "title": "Ran command",
+              "status": "pending",
+              "kind": "execute",
+              "rawInput": {
+                "command": "pwd",
+                "timeout_ms": 10000
+              }
+            }
+          }
+        }
+      },
+      "tool_calls": [
+        {
+          "tool_call_id": "call_stream_shell",
+          "function_name": "shell_command",
+          "arguments": {
+            "command": "pwd",
+            "timeout_ms": 10000
+          }
+        }
+      ]
+    },
+    {
+      "step_id": 4,
+      "source": "agent",
+      "message": "",
+      "metadata": {
+        "extensions": {
+          "chisel/tool_call_content": {
+            "call_stream_todo": {
+              "toolCallId": "call_stream_todo",
+              "title": "Updated todo list (2 items)",
+              "status": "pending",
+              "kind": "other",
+              "rawInput": {
+                "plan": [
+                  {
+                    "step": "Stream reasoning",
+                    "status": "completed"
+                  },
+                  {
+                    "step": "Stream final answer",
+                    "status": "in_progress"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "tool_calls": [
+        {
+          "tool_call_id": "call_stream_todo",
+          "function_name": "update_plan",
+          "arguments": {
+            "plan": []
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_stream_shell",
+            "content": "Output from command in shell abc123:\n/tmp/test-workspace\n\nExit code: 0"
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 5,
+      "source": "agent",
+      "message": "STREAM_OK",
+      "metadata": {},
+      "tool_calls": []
+    }
+  ]
+}
